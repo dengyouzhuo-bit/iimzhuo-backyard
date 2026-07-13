@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="container">
+    <a href="<%= url_for('/') %>" class="site-title">
+      <img src="<%= url_for('/images/avatar.jpeg') %>" alt="avatar" class="nav-avatar">
+      <%= config.title %>
+    </a>
+    <nav class="site-nav">
+      <% var menu = theme.menu || {}; %>
+      <% for (var key in menu) {
+        var href = menu[key];
+        var isExternal = /^https?:\/\//.test(href);
+        var isActive = '';
+        if (!isExternal) {
+          if (href === '/') {
+            if (!page.path || page.path === '' || page.path === 'index.html') isActive = ' active';
+          } else if (page.path) {
+            var base = href.replace(/^\//, '');
+            if (base && page.path.indexOf(base) === 0) isActive = ' active';
+          }
+        }
+      %>
+        <a href="<%= isExternal ? href : url_for(href) %>" class="<%= isActive %>" <%= isExternal ? 'target="_blank" rel="noopener"' : '' %>><%= key %></a>
+      <% } %>
+    </nav>
+  </div>
+</header>

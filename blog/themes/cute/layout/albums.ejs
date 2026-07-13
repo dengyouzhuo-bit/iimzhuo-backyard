@@ -1,0 +1,31 @@
+<%
+var albums = [
+  { slug: 'travel', title: '旅行记录', cover: '/images/bilibili/image-3.jpeg', description: '旅行中的美好瞬间，记录走过的城市与风景', tags: ['旅行', '摄影'] },
+  { slug: 'daily', title: '日常随拍', cover: '/images/bilibili/image-7.jpeg', description: '生活中的可爱瞬间，随手记录的小确幸', tags: ['生活', '日常'] },
+  { slug: 'food', title: '美食记录', cover: '/images/bilibili/image-11.jpeg', description: '探索城市里的小店，记录每一份美味', tags: ['美食', '探店'] }
+];
+%>
+
+<div class="section-head">
+  <svg class="scribble" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 2 L17 10 L25 11 L18 17 L20 25 L14 21 L8 25 L10 17 L3 11 L11 10 Z" stroke="#E8734A" stroke-width="1.8" fill="#FFF0E8" stroke-dasharray="3 2"/>
+  </svg>
+  <h2><%= page.title %></h2>
+</div>
+
+<div class="album-grid">
+  <% for (var i = 0; i < albums.length; i++) { var a = albums[i]; %>
+    <a href="<%= url_for('/albums/' + a.slug + '/') %>" class="album-bookmark">
+      <img src="<%= a.cover %>" alt="<%= a.title %>" class="album-cover">
+      <div class="album-info">
+        <h3><%= a.title %></h3>
+        <p><%= a.description %></p>
+        <div class="tags">
+          <% for (var j = 0; j < a.tags.length; j++) { %>
+            <span class="tag"><%= a.tags[j] %></span>
+          <% } %>
+        </div>
+      </div>
+    </a>
+  <% } %>
+</div>

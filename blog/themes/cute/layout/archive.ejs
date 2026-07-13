@@ -1,0 +1,104 @@
+<div class="section-head">
+  <div class="dot"></div>
+  <h2>📅 文章归档</h2>
+</div>
+
+<div class="archive-filter">
+  <input type="text" id="search-name" placeholder="🔍 搜索文章名..." oninput="applyFilters()">
+  <select id="filter-tag" onchange="applyFilters()">
+    <option value="">🏷️ 全部标签</option>
+    <% site.tags.each(function(tag) { %>
+      <option value="<%= tag.name %>"><%= tag.name %></option>
+    <% }); %>
+  </select>
+  <select id="filter-year" onchange="applyFilters()">
+    <option value="">📅 全部年份</option>
+    <% var years = []; site.posts.each(function(p) { var y = date(p.date, 'YYYY'); if (years.indexOf(y) === -1) years.push(y); }); years.sort().reverse(); %>
+    <% years.forEach(function(y) { %>
+      <option value="<%= y %>"><%= y %> 年</option>
+    <% }); %>
+  </select>
+  <select id="filter-month" onchange="applyFilters()">
+    <option value="">📆 全部月份</option>
+    <% for (var m = 1; m <= 12; m++) { %>
+      <option value="<%= m %>"><%= m %> 月</option>
+    <% } %>
+  </select>
+</div>
+
+<%
+var posts = site.posts.sort('date', -1);
+var groups = {};
+posts.each(function(p) {
+  var ym = date(p.date, 'YYYY-MM');
+  if (!groups[ym]) groups[ym] = [];
+  groups[ym].push(p);
+});
+var keys = Object.keys(groups).sort(function(a, b) { return b.localeCompare(a); });
+%>
+
+<% if (!keys.length) { %>
+  <div class="empty-state"><div class="icon">📭</div><p>还没有文章哦～</p></div>
+<% } %>
+
+<% keys.forEach(function(ym) { %>
+  <div class="archive-group" data-period="<%= ym %>">
+    <% var parts = ym.split('-'); %>
+    <h3>📁 <%= parts[0] %> 年 <%= parseInt(parts[1], 10) %> 月</h3>
+    <% groups[ym].forEach(function(p) { %>
+      <a class="post-card" href="<%= url_for(p.path) %>" data-title="<%= p.title.toLowerCase() %>" data-date="<%= date(p.date, 'YYYY-MM-DD') %>">
+        <h3><%= p.title %></h3>
+        <div class="meta">
+          <span><%= date(p.date, 'YYYY-MM-DD') %></span>
+          <span class="tags">
+            <% if (p.tags && p.tags.length) { %>
+              <% p.tags.each(function(tag) { %><span class="tag"><%= tag.name %></span><% }); %>
+            <% } %>
+          </span>
+        </div>
+      </a>
+    <% }); %>
+  </div>
+<% }); %>
+
+<script>
+(function() {
+  var groupEls = document.querySelectorAll('.archive-group');
+  groupEls.forEach(function(g) {
+    var cards = g.querySelectorAll('.post-card');
+    cards.forEach(function(c) {
+      var tags = [];
+      c.querySelectorAll('.tag').forEach(function(t) { tags.push(t.textContent.trim()); });
+      c._tags = tags;
+    });
+  });
+})();
+
+function applyFilters() {
+  var search = (document.getElementById('search-name').value || '').toLowerCase();
+  var filterTag = document.getElementById('filter-tag').value;
+  var filterYear = document.getElementById('filter-year').value;
+  var filterMonth = document.getElementById('filter-month').value;
+  var groupEls = document.querySelectorAll('.archive-group');
+  
+  groupEls.forEach(function(g) {
+    var cards = g.querySelectorAll('.post-card');
+    var hasVisible = false;
+    cards.forEach(function(c) {
+      var title = c.getAttribute('data-title') || '';
+      var date = c.getAttribute('data-date') || '';
+      var tags = c._tags || [];
+      var match = true;
+      
+      if (search && title.indexOf(search) === -1) match = false;
+      if (filterTag && tags.indexOf(filterTag) === -1) match = false;
+      if (filterYear && date.indexOf(filterYear) !== 0) match = false;
+      if (filterMonth && date.indexOf('-' + filterMonth.padStart(2, '0')) === -1 && date.indexOf('-' + filterMonth + '-') === -1) match = false;
+      
+      c.style.display = match ? '' : 'none';
+      if (match) hasVisible = true;
+    });
+    g.style.display = hasVisible ? '' : 'none';
+  });
+}
+</script>

@@ -1,0 +1,25 @@
+# Cute Theme for iimzhuo's Blog
+menu:
+  首页: /
+  文章: /articles
+  归档: /archives
+  相册: /albums
+  关于: /about
+
+author: iimzhuo
+avatar: /images/avatar.jpeg
+avatar_emoji: 🐣
+subtitle: 记录学习路上的点滴 🎀 前端 · 工具 · 踩坑笔记
+footer: Made with ♥ by iimzhuo
+
+# 社交链接
+social:
+  xiaohongshu: https://www.xiaohongshu.com
+  bilibili: https://space.bilibili.com
+  pinterest: https://www.pinterest.com/
+  dribbble: https://dribbble.com/
+  web: https://www.fsdm02.com/
+
+# 侧边栏卖萌图片
+sidebar_image: /images/01.jpeg
+sidebar_text: 今天也是元气满满的一天 ✨

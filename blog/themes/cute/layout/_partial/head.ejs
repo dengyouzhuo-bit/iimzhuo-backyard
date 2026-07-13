@@ -1,0 +1,10 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="<%= theme.author %>">
+<%
+var displayTitle = page.__title || page.title || '';
+if (!displayTitle && page.path && page.path.indexOf('archives') === 0) displayTitle = '文章归档';
+if (!displayTitle && page.path && page.path.indexOf('tags/') === 0) displayTitle = '标签';
+%>
+<title><%= displayTitle ? displayTitle + ' — ' : '' %><%= config.title %></title>
+<link rel="stylesheet" href="<%= url_for('/css/style.css') %>">

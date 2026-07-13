@@ -1,0 +1,31 @@
+<div class="article-body album-detail">
+  <a href="<%= url_for('/albums') %>" class="back-link">← 返回相册</a>
+
+  <div class="section-head">
+    <svg class="scribble" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2 L17 10 L25 11 L18 17 L20 25 L14 21 L8 25 L10 17 L3 11 L11 10 Z" stroke="#E8734A" stroke-width="1.8" fill="#FFF0E8" stroke-dasharray="3 2"/>
+    </svg>
+    <h2><%= page.title %></h2>
+  </div>
+
+  <% if (page.description) { %>
+    <p style="color: var(--text-light); margin-bottom: 24px;"><%= page.description %></p>
+  <% } %>
+
+  <div style="display:flex; flex-wrap:wrap; gap:12px;">
+    <% var imgs = page.images || []; %>
+    <% for (var i = 0; i < imgs.length; i++) { %>
+      <img src="<%= imgs[i] %>" alt="" loading="lazy"
+           style="height:160px; width:auto; border-radius:6px 12px 8px 10px; border:2px dashed var(--border); box-shadow:var(--shadow); display:block; cursor:pointer;"
+           onclick="this.style.cursor='default'; var lb=document.getElementById('lb'); var li=document.getElementById('li'); li.src='<%= imgs[i] %>'; lb.style.display='flex'; document.body.style.overflow='hidden';">
+    <% } %>
+  </div>
+</div>
+
+<div id="lb" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; cursor:pointer;" onclick="this.style.display='none'; document.body.style.overflow='';">
+  <span style="position:absolute; top:20px; right:30px; color:#fff; font-size:2.5rem; cursor:pointer; z-index:10000; line-height:1;" onclick="event.stopPropagation(); var lb=document.getElementById('lb'); lb.style.display='none'; document.body.style.overflow='';">&times;</span>
+  <img id="li" src="" alt="" style="max-width:90vw; max-height:90vh; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,0.4); cursor:default;" onclick="event.stopPropagation();">
+</div>
+<script>
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { var lb = document.getElementById('lb'); lb.style.display = 'none'; document.body.style.overflow = ''; }});
+</script>
